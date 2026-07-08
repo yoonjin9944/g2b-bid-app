@@ -37,6 +37,7 @@ class BidStatusHistoryDaoTest {
         bidNtceDtlUrl = null,
         watchedAt = System.currentTimeMillis(),
         syncedAt = null,
+        userId = "test",
     )
 
     @Before
@@ -89,7 +90,7 @@ class BidStatusHistoryDaoTest {
             )
         )
 
-        watchedBidDao.deleteByBidNtceNo(parentEntity.bidNtceNo)
+        watchedBidDao.deleteByBidNtceNo(parentEntity.userId, parentEntity.bidNtceNo)
 
         historyDao.getByWatchedBidIdFlow(parentEntity.id).test {
             val list = awaitItem()

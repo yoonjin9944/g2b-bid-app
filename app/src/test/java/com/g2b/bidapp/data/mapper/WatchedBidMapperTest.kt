@@ -24,6 +24,7 @@ class WatchedBidMapperTest {
         bdgtAmt = null,
         bidCategory = BidCategory.CNSTWK,
         bidNtceDtlUrl = "https://www.g2b.go.kr",
+        ntceKindNm = null,
     )
 
     @Test
@@ -42,7 +43,7 @@ class WatchedBidMapperTest {
     @Test
     fun `날짜가 null인 BidNotice 변환 시 해당 필드가 null이다`() {
         val noDateNotice = sampleNotice.copy(bidNtceDt = null, bidClseDt = null)
-        val entity = noDateNotice.toWatchedBidEntity()
+        val entity = noDateNotice.toWatchedBidEntity("test")
 
         assertNull(entity.bidNtceDt)
         assertNull(entity.bidClseDt)

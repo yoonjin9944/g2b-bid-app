@@ -2,7 +2,9 @@ package com.g2b.bidapp.ui.login
 
 import com.g2b.bidapp.domain.model.User
 import com.g2b.bidapp.domain.repository.AuthRepository
+import com.g2b.bidapp.domain.repository.WatchlistRepository
 import com.g2b.bidapp.domain.usecase.SignInWithGoogleUseCase
+import com.g2b.bidapp.domain.usecase.SignInWithKakaoUseCase
 import com.g2b.bidapp.domain.usecase.UserCancelledSignInException
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -21,7 +23,9 @@ class LoginViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var signInUseCase: SignInWithGoogleUseCase
+    private lateinit var signInWithKakaoUseCase: SignInWithKakaoUseCase
     private lateinit var authRepository: AuthRepository
+    private lateinit var watchlistRepository: WatchlistRepository
     private lateinit var viewModel: LoginViewModel
 
     private val sampleUser = User(id = "uid-123", email = "test@google.com", displayName = "테스터")
@@ -29,10 +33,15 @@ class LoginViewModelTest {
     @Before
     fun setUp() {
         signInUseCase = mockk()
+        signInWithKakaoUseCase = mockk()
         authRepository = mockk(relaxed = true)
+        watchlistRepository = mockk(relaxed = true)
+
         viewModel = LoginViewModel(
             signInWithGoogleUseCase = signInUseCase,
+            signInWithKakaoUseCase = signInWithKakaoUseCase,
             authRepository = authRepository,
+            watchlistRepository = watchlistRepository,
             ioDispatcher = testDispatcher,
         )
     }

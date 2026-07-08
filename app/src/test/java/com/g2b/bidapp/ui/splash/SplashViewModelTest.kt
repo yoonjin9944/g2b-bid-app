@@ -11,6 +11,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -30,6 +31,7 @@ class SplashViewModelTest {
     private lateinit var versionCheckRepository: VersionCheckRepository
     private lateinit var apkDownloader: ApkDownloader
     private lateinit var auth: Auth
+    private lateinit var fcmDeepLinkFlow: MutableStateFlow<String?>
 
     @Before
     fun setUp() {
@@ -37,6 +39,7 @@ class SplashViewModelTest {
         versionCheckRepository = mockk()
         apkDownloader = mockk()
         auth = mockk()
+        fcmDeepLinkFlow = MutableStateFlow(null)
     }
 
     @After
@@ -48,6 +51,7 @@ class SplashViewModelTest {
         versionCheckRepository = versionCheckRepository,
         apkDownloader = apkDownloader,
         auth = auth,
+        fcmDeepLinkFlow,
     )
 
     @Test
@@ -136,7 +140,7 @@ class SplashViewModelTest {
             DownloadState.Progress(1.0f),
             DownloadState.Done(mockk(relaxed = true)),
         )
-        every { apkDownloader.installApk(any()) } returns Unit
+        every { apkDownloader.installApk(any()) } returns ApkDownloader.InstallResult.Success
 
         val vm = createViewModel()
         testDispatcher.scheduler.advanceUntilIdle()

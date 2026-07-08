@@ -30,6 +30,7 @@ class AddToWatchlistUseCaseTest {
         bdgtAmt = null,
         bidCategory = BidCategory.CNSTWK,
         bidNtceDtlUrl = null,
+        ntceKindNm = null,
     )
 
     @Before

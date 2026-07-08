@@ -119,5 +119,6 @@ class BidListViewModelTest {
         bdgtAmt = null,
         bidCategory = BidCategory.CNSTWK,
         bidNtceDtlUrl = null,
+        ntceKindNm = null,
     )
 }

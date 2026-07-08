@@ -2,6 +2,7 @@ package com.g2b.bidapp.data.mapper
 
 import com.g2b.bidapp.data.remote.dto.BidNoticeDto
 import com.g2b.bidapp.domain.model.BidCategory
+import com.g2b.bidapp.util.toPriceLabel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

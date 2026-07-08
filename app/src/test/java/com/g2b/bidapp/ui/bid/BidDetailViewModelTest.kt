@@ -1,7 +1,9 @@
 package com.g2b.bidapp.ui.bid
 
+import com.g2b.bidapp.data.local.dao.WatchedBidDao
 import com.g2b.bidapp.domain.model.BidCategory
 import com.g2b.bidapp.domain.model.BidNotice
+import com.g2b.bidapp.domain.repository.AuthRepository
 import com.g2b.bidapp.domain.repository.WatchlistRepository
 import com.g2b.bidapp.domain.usecase.AddToWatchlistUseCase
 import com.g2b.bidapp.domain.usecase.RemoveFromWatchlistUseCase
@@ -21,6 +23,8 @@ class BidDetailViewModelTest {
     private lateinit var addToWatchlistUseCase: AddToWatchlistUseCase
     private lateinit var removeFromWatchlistUseCase: RemoveFromWatchlistUseCase
     private lateinit var watchlistRepository: WatchlistRepository
+    private lateinit var watchedBidDao: WatchedBidDao
+    private lateinit var authRepository: AuthRepository
     private lateinit var ioDispatcher: CoroutineDispatcher
 
     private val sampleNotice = BidNotice(
@@ -37,6 +41,7 @@ class BidDetailViewModelTest {
         bidCategory = BidCategory.CNSTWK,
         bidNtceDtlUrl = "https://www.g2b.go.kr/",
         isWatched = false,
+        ntceKindNm = null,
     )
 
     @Before
@@ -44,13 +49,18 @@ class BidDetailViewModelTest {
         addToWatchlistUseCase = mockk(relaxed = true)
         removeFromWatchlistUseCase = mockk(relaxed = true)
         watchlistRepository = mockk(relaxed = true)
+        watchedBidDao = mockk(relaxed = true)
+        authRepository = mockk(relaxed = true)
         ioDispatcher = mockk(relaxed = true)
+
 
         viewModel = BidDetailViewModel(
             addToWatchlistUseCase = addToWatchlistUseCase,
             removeFromWatchlistUseCase = removeFromWatchlistUseCase,
             watchlistRepository = watchlistRepository,
-            ioDispatcher = ioDispatcher
+            watchedBidDao = watchedBidDao,
+            authRepository = authRepository,
+            ioDispatcher = ioDispatcher,
         )
     }
 

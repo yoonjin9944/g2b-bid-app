@@ -41,6 +41,7 @@ class WatchedBidDaoTest {
         bidNtceDtlUrl = null,
         watchedAt = System.currentTimeMillis(),
         syncedAt = null,
+        userId = "test",
     )
 
     @Before
@@ -62,7 +63,7 @@ class WatchedBidDaoTest {
         val entity = makeEntity()
         dao.insertOrIgnore(entity)
 
-        dao.getAllFlow().test {
+        dao.getAllFlow(userId = "test").test {
             val list = awaitItem()
             assertEquals(1, list.size)
             assertEquals(entity.bidNtceNo, list[0].bidNtceNo)
@@ -78,7 +79,7 @@ class WatchedBidDaoTest {
 
         assertEquals(-1L, result)  // IGNORE 시 -1 반환
 
-        dao.getAllFlow().test {
+        dao.getAllFlow(userId = "test").test {
             val list = awaitItem()
             assertEquals(1, list.size)
             cancelAndIgnoreRemainingEvents()
@@ -89,9 +90,9 @@ class WatchedBidDaoTest {
     fun bid_ntce_no로_삭제하면_Flow에서_제거된다() = runTest {
         val entity = makeEntity()
         dao.insertOrIgnore(entity)
-        dao.deleteByBidNtceNo(entity.bidNtceNo)
+        dao.deleteByBidNtceNo(userId = "test", entity.bidNtceNo)
 
-        dao.getAllFlow().test {
+        dao.getAllFlow(userId = "test").test {
             val list = awaitItem()
             assertEquals(0, list.size)
             cancelAndIgnoreRemainingEvents()
@@ -103,14 +104,14 @@ class WatchedBidDaoTest {
         val entity = makeEntity()
         dao.insertOrIgnore(entity)
 
-        val found = dao.getByBidNtceNo(entity.bidNtceNo)
+        val found = dao.getByBidNtceNo(userId = "test", entity.bidNtceNo)
         assertNotNull(found)
         assertEquals(entity.bidNtceNo, found!!.bidNtceNo)
     }
 
     @Test
     fun 존재하지_않는_bid_ntce_no_조회_시_null을_반환한다() = runTest {
-        val found = dao.getByBidNtceNo("NOT_EXIST")
+        val found = dao.getByBidNtceNo(userId = "test", "NOT_EXIST")
         assertNull(found)
     }
 
@@ -120,7 +121,7 @@ class WatchedBidDaoTest {
         dao.insertOrIgnore(makeEntity(id = "2", bidNtceNo = "002", bidNtceNm = "부산 건물 유지보수"))
         dao.insertOrIgnore(makeEntity(id = "3", bidNtceNo = "003", bidNtceNm = "서울 교량 점검"))
 
-        dao.getByKeywordFlow("서울").test {
+        dao.getByKeywordFlow(userId = "test", "서울").test {
             val list = awaitItem()
             assertEquals(2, list.size)
             cancelAndIgnoreRemainingEvents()
@@ -135,8 +136,8 @@ class WatchedBidDaoTest {
         val now = System.currentTimeMillis()
         dao.updateSyncedAt("uuid-1", now)
 
-        val updated = dao.getByBidNtceNo("001")
-        val unchanged = dao.getByBidNtceNo("002")
+        val updated = dao.getByBidNtceNo(userId = "test", "001")
+        val unchanged = dao.getByBidNtceNo(userId = "test", "002")
 
         assertNotNull(updated?.syncedAt)
         assertNull(unchanged?.syncedAt)
@@ -147,7 +148,7 @@ class WatchedBidDaoTest {
         dao.insertOrIgnore(makeEntity(id = "1", bidNtceNo = "A001"))
         dao.insertOrIgnore(makeEntity(id = "2", bidNtceNo = "A002"))
 
-        val nos = dao.getAllBidNtceNos()
+        val nos = dao.getAllBidNtceNos(userId = "test")
         assertEquals(2, nos.size)
         assert("A001" in nos)
         assert("A002" in nos)
