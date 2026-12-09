@@ -161,7 +161,7 @@ fun SearchScreen(
                 SearchTextField(
                     value = state.bidNtceNo,
                     onValueChange = viewModel::onBidNtceNoChange,
-                    placeholder = "예: 20231012345-00",
+                    placeholder = "예: 20231012345 (차수 제외)",
                 )
 
                 Spacer(Modifier.height(24.dp))

@@ -7,7 +7,7 @@ data class BidNoticeDto(
     @SerializedName("bidNtceOrd") val bidNtceOrd: String?,
     @SerializedName("bidNtceNm") val bidNtceNm: String?,
     @SerializedName("ntceInsttNm") val ntceInsttNm: String?,
-    @SerializedName("dmInsttNm") val dmInsttNm: String?,
+    @SerializedName("dminsttNm") val dmInsttNm: String?,
     @SerializedName("bidNtceDt") val bidNtceDt: String?,
     @SerializedName("bidClseDt") val bidClseDt: String?,
     @SerializedName("opengDt") val opengDt: String?,
