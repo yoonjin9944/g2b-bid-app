@@ -23,7 +23,8 @@ data class SearchUiState(
 val SearchUiState.toParams: SearchParams
     get() = SearchParams(
         keyword = keyword.trim(),
-        bidNtceNo = bidNtceNo.trim(),
+        // "20231012345-00"처럼 차수(-NN)까지 입력한 경우 공고번호만 전송
+        bidNtceNo = bidNtceNo.trim().substringBefore('-').trim(),
         dmInsttNm = dmInsttNm.trim(),
         category = selectedCategory,
         inqryBgnDt = fromDateMillis?.toApiQueryDate(endOfDay = false) ?: "",

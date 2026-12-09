@@ -40,7 +40,7 @@ class BidNoticePagingSource(
     private val startDateLimit: LocalDate = params.inqryBgnDt
         .take(8).takeIf { it.length == 8 }
         ?.let { runCatching { LocalDate.parse(it, dateFmt) }.getOrNull() }
-        ?: endDateBase.minusDays(60)
+        ?: endDateBase.minusDays(DEFAULT_RANGE_DAYS)
 
     override fun getRefreshKey(state: PagingState<Int, BidNotice>): Int? = null
 
@@ -134,5 +134,6 @@ class BidNoticePagingSource(
         private const val TAG = "BidNoticePagingSource"
         const val NUM_OF_ROWS = 999
         private const val DAYS_PER_PAGE = 7  // 1페이지당 병렬 fetch할 날짜 수
+        private const val DEFAULT_RANGE_DAYS = 30L  // 시작일 미입력 시 조회 범위 (SearchScreen 안내 문구와 일치)
     }
 }

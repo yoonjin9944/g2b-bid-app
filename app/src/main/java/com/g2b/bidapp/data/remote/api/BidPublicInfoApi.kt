@@ -13,7 +13,7 @@ interface BidPublicInfoApi {
         @Query("numOfRows") numOfRows: Int,
         @Query("bidNtceNm") bidNtceNm: String? = null,
         @Query("bidNtceNo") bidNtceNo: String? = null,
-        @Query("dmInsttNm") dmInsttNm: String? = null,
+        @Query("dminsttNm") dmInsttNm: String? = null,
         @Query("inqryBgnDt") inqryBgnDt: String? = null,
         @Query("inqryEndDt") inqryEndDt: String? = null,
     ): BidNoticeListResponse
@@ -25,7 +25,7 @@ interface BidPublicInfoApi {
         @Query("numOfRows") numOfRows: Int,
         @Query("bidNtceNm") bidNtceNm: String? = null,
         @Query("bidNtceNo") bidNtceNo: String? = null,
-        @Query("dmInsttNm") dmInsttNm: String? = null,
+        @Query("dminsttNm") dmInsttNm: String? = null,
         @Query("inqryBgnDt") inqryBgnDt: String? = null,
         @Query("inqryEndDt") inqryEndDt: String? = null,
     ): BidNoticeListResponse
@@ -37,7 +37,7 @@ interface BidPublicInfoApi {
         @Query("numOfRows") numOfRows: Int,
         @Query("bidNtceNm") bidNtceNm: String? = null,
         @Query("bidNtceNo") bidNtceNo: String? = null,
-        @Query("dmInsttNm") dmInsttNm: String? = null,
+        @Query("dminsttNm") dmInsttNm: String? = null,
         @Query("inqryBgnDt") inqryBgnDt: String? = null,
         @Query("inqryEndDt") inqryEndDt: String? = null,
     ): BidNoticeListResponse

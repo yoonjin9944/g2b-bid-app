@@ -3,7 +3,6 @@ package com.g2b.bidapp.ui.settings
 import android.annotation.SuppressLint
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,13 +12,13 @@ import com.g2b.bidapp.domain.model.User
 import com.g2b.bidapp.domain.model.WatchedBid
 import com.g2b.bidapp.domain.repository.AuthRepository
 import com.g2b.bidapp.domain.repository.WatchlistRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -83,9 +82,9 @@ open class SettingsViewModel @Inject constructor(
     }
 
     companion object {
-        val KEY_NOTIFY_CHANGED   = G2bFirebaseMessagingService.KEY_NOTIFY_CHANGED
+        val KEY_NOTIFY_CHANGED = G2bFirebaseMessagingService.KEY_NOTIFY_CHANGED
         val KEY_NOTIFY_CANCELLED = G2bFirebaseMessagingService.KEY_NOTIFY_CANCELLED
-        val KEY_NOTIFY_OPENED    = G2bFirebaseMessagingService.KEY_NOTIFY_OPENED
+        val KEY_NOTIFY_OPENED = G2bFirebaseMessagingService.KEY_NOTIFY_OPENED
 
         fun preview() = @SuppressLint("StaticFieldLeak")
         object : SettingsViewModel(
